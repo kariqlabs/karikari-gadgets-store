@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karikari Gadgets | Laptops, Phones, Gaming &amp; Consoles</title>
+<meta name="claude:search" content="A demo gadget and electronics storefront with a liquid glass look. Visitors filter, search and sort sample products and add them to a cart. Includes a draggable magnifying lens.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/sora@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/figtree@5/index.css">
+<style>
+:root{--ink:#0A1B4D;--blue:#2B4BFF;--aqua:#19D3C5;--coral:#FF5C7A;--frost:#EEF4FF;--r:28px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.55 'Figtree Variable',system-ui,sans-serif;color:var(--ink);background:var(--frost);min-height:100vh;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:'Sora Variable',system-ui,sans-serif;letter-spacing:-.03em;line-height:1.08}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.bg i{position:absolute;border-radius:50%;filter:blur(8px);animation:drift 22s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:46vmax;height:46vmax;left:-12vmax;top:-10vmax;background:radial-gradient(circle at 60% 60%,#5b7bff,#2B4BFF 45%,transparent 70%)}
+.bg i:nth-child(2){width:40vmax;height:40vmax;right:-10vmax;top:8vmax;background:radial-gradient(circle,#19D3C5 25%,transparent 70%);animation-delay:-8s}
+.bg i:nth-child(3){width:38vmax;height:38vmax;left:30vw;bottom:-18vmax;background:radial-gradient(circle,#FF5C7A 20%,transparent 70%);animation-delay:-15s}
+@keyframes drift{to{transform:translate(6vmax,5vmax) scale(1.12)}}
+.glass{position:relative;background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.22) 45%,rgba(255,255,255,.38));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border-radius:var(--r);box-shadow:inset 1px 1px 1px rgba(255,255,255,.95),inset -1px -1px 1px rgba(255,255,255,.6),inset 0 0 22px rgba(255,255,255,.35),0 18px 40px -18px rgba(10,27,77,.35)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn{display:inline-block;text-decoration:none;padding:12px 22px;border-radius:99px;font-weight:650;background:linear-gradient(180deg,#4d69ff,#2440e8);color:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -6px 12px rgba(10,27,77,.25),0 10px 22px -10px #2B4BFF;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn.clear{background:rgba(255,255,255,.4);color:var(--ink);box-shadow:inset 0 1px 1px #fff,inset 0 0 12px rgba(255,255,255,.5),0 8px 18px -12px var(--ink)}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+header{position:sticky;top:12px;z-index:20;margin-top:12px}
+nav{display:flex;align-items:center;gap:20px;padding:10px 12px 10px 24px;border-radius:99px}
+.logo{color:var(--ink);text-decoration:none;font-size:1.25rem;font-weight:750;margin-right:auto}
+nav a:not(.logo){color:var(--ink);text-decoration:none;font-weight:600}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center;padding:72px 0 56px}
+h1{font-size:clamp(2.5rem,6.2vw,4.8rem);font-weight:750}
+.hero p{font-size:1.18rem;max-width:44ch;margin:22px 0 30px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.stage{position:relative;aspect-ratio:1;border-radius:48px;overflow:hidden}
+.stage-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center 62%}
+.stage-label{position:absolute;left:18px;bottom:18px;padding:10px 16px;border:1px solid rgba(255,255,255,.75);border-radius:99px;font-weight:650}
+h2{font-size:clamp(1.8rem,3.5vw,2.6rem)}
+section{padding:40px 0;scroll-margin-top:90px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0;padding:10px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-right:auto}
+.chips button{padding:8px 16px;border-radius:99px;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+.field{padding:9px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.6);min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{padding:14px;display:flex;flex-direction:column}
+.art{display:block;width:100%;aspect-ratio:4/3;padding:0;overflow:hidden;border:1px solid rgba(255,255,255,.9);border-radius:18px;background:rgba(255,255,255,.78);cursor:zoom-in}
+.art img{display:block;width:100%;height:100%;object-fit:contain}
+.card .art img{transition:transform .25s}
+.card .art:hover img{transform:scale(1.04)}
+.card h3{font-size:1.1rem;margin:14px 6px 4px}
+.card p{margin:0 6px 14px;flex:1}
+.buy{display:flex;justify-content:space-between;align-items:center;margin-left:6px;font-size:1.2rem;font-weight:750}
+.buy .btn{font-size:.95rem;padding:9px 18px}
+.why{display:grid;grid-template-columns:repeat(3,1fr);padding:34px;gap:30px}
+.why h3{font-size:1.15rem;margin-bottom:8px}
+.join{padding:40px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+footer{padding:30px 0 50px;font-size:.92rem}
+dialog{border:0;color:var(--ink);background:rgba(240,245,255,.78);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border-radius:var(--r);box-shadow:inset 0 1px 2px #fff,0 30px 80px -20px rgba(10,27,77,.6);padding:24px}
+dialog::backdrop{background:rgba(10,27,77,.3)}
+#info{margin:auto;width:min(480px,100% - 24px)}
+#info ul{margin:14px 0 20px 20px}
+#bag{margin:12px 12px 12px auto;width:min(400px,100% - 24px);height:calc(100% - 24px);max-height:none}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.line{display:grid;grid-template-columns:1fr auto;gap:6px;padding:12px 0;border-bottom:1px solid rgba(10,27,77,.15)}
+.qty button{width:30px;height:30px;border-radius:50%;background:#fff;font-weight:700}
+.qty span{display:inline-block;min-width:30px;text-align:center}
+.checkout-form{display:grid;gap:10px;margin-top:18px}
+.checkout-form label{font-weight:650}
+.checkout-form .field{width:100%;border-radius:14px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,150%);padding:12px 22px;font-weight:650;opacity:0;transition:.3s;z-index:30;pointer-events:none}
+#toast.on{transform:translate(-50%,0);opacity:1}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:44px}.why{grid-template-columns:1fr}nav .hide{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-transparency:reduce){.glass,dialog{background:#fff}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="wrap"><nav class="glass" aria-label="Main">
+<a class="logo" href="#top">Karikari Gadgets</a>
+<a class="hide" href="#shop">Shop</a><a class="hide" href="#why">Why us</a><a class="hide" href="#news">Updates</a>
+<button class="btn" id="openBag">Cart (<span id="count">0</span>)</button>
+</nav></header>
+<main class="wrap" id="top">
+<div class="hero">
+<div><h1>Gear worth a closer look.</h1>
+<p>Shop laptops, gaming laptops, phones, headsets, and game consoles in one place. Browse clear product details and find your next upgrade.</p>
+<div class="row"><a class="btn" href="#shop">Shop gadgets</a><button class="btn clear" data-view="2">See the laptop</button></div></div>
+<div class="stage glass"><img class="stage-photo" src="gadget-images/laptop-finds.jfif" alt="An open laptop on a wooden desk"><div class="stage-label glass">Made for work, study &amp; more</div></div>
+</div>
+<section id="shop"><h2>Shop by category</h2><p>Browse everyday tech, gaming laptops, and consoles.</p>
+<div class="tools glass"><div class="chips" id="chips"></div>
+<input class="field" id="search" type="search" placeholder="Search gadgets" aria-label="Search gadgets">
+<select class="field" id="sort" aria-label="Sort products"><option value="">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div>
+<div class="grid" id="grid"></div></section>
+<section id="why"><div class="why glass">
+<div><h3>Clear specs</h3><p>Every product lists what it does and what comes in the box, in everyday language.</p></div>
+<div><h3>Easy to compare</h3><p>Filter by category, search by name and sort by price.</p></div>
+<div><h3>Works on any screen</h3><p>Browse and fill your cart on a phone, tablet or computer.</p></div></div></section>
+<section id="news"><div class="join glass"><div><h2>Hear about new gear</h2><p>Get a note when something new arrives.</p></div>
+<form class="row" id="form"><input class="field" type="email" required placeholder="you@example.com" aria-label="Email address"><button class="btn">Sign up</button></form></div></section>
+<footer>This is a preview of the Karikari Gadgets store. Products and prices are samples in Ghana cedis.</footer>
+</main>
+<dialog id="info"></dialog>
+<dialog id="bag" aria-label="Your cart"></dialog>
+<div id="toast" class="glass" role="status"></div>
+<script src="catalog.js"></script>
+<script>
+const items=window.KARIKARI_ITEMS;
+const $=s=>document.querySelector(s),money=amount=>'GH₵ '+amount.toLocaleString('en-GH'),cart={};let cat='All',timer;
+try{Object.assign(cart,JSON.parse(localStorage.getItem('gb-cart-v2')||'{}'))}catch(e){}
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>e.classList.remove('on'),2600)};
+async function paymentJson(response){try{return await response.json()}catch{throw new Error('Payment server returned an invalid response. Run the storefront with the Node server and try again.')}}
+function grid(){const q=$('#search').value.toLowerCase(),s=$('#sort').value;
+ let l=items.map((p,i)=>[p,i]).filter(([p])=>(cat=='All'||p[1]==cat)&&(p[0]+' '+p[1]+' '+p[4]).toLowerCase().includes(q));
+ if(s)l.sort((a,b)=>(a[0][3]-b[0][3])*(s=='lo'?1:-1));
+ $('#grid').innerHTML=l.map(([p,i])=>`<article class="card glass"><button class="art" data-view="${i}" aria-label="Details for ${p[0]}"><img src="${p[2]}" alt="${p[0]}" loading="lazy"></button><h3>${p[0]}</h3><p>${p[4]}</p><div class="buy">${money(p[3])}<button class="btn" data-add="${i}">Add to cart</button></div></article>`).join('')||'<p>No gadgets match. Try another search or category.</p>'}
+function bag(){const ids=Object.keys(cart).filter(i=>items[i]&&cart[i]>0);
+ $('#count').textContent=ids.reduce((n,i)=>n+cart[i],0);
+ $('#bag').innerHTML=`<div class="head"><h2>Your cart</h2><button class="btn clear" data-close>Close</button></div>`+(ids.length?ids.map(i=>`<div class="line"><b>${items[i][0]}</b><b>${money(items[i][3]*cart[i])}</b><div class="qty"><button data-q="${i}" data-d="-1" aria-label="Remove one ${items[i][0]}">−</button><span>${cart[i]}</span><button data-q="${i}" data-d="1" aria-label="Add one ${items[i][0]}">+</button></div></div>`).join('')+`<div class="head" style="margin-top:18px"><h3>Total</h3><h3>${money(ids.reduce((n,i)=>n+items[i][3]*cart[i],0))}</h3></div><form class="checkout-form" id="checkoutForm"><label for="checkoutEmail">Email for payment receipt</label><input class="field" id="checkoutEmail" type="email" autocomplete="email" required placeholder="you@example.com"><button class="btn" type="submit">Pay with Mobile Money</button></form><p id="note" role="status" style="margin-top:12px"></p>`:'<p>Your cart is empty. Add a gadget to see it here.</p>');
+ try{localStorage.setItem('gb-cart-v2',JSON.stringify(cart))}catch(e){}}
+function change(i,d){cart[i]=Math.max(0,(cart[i]||0)+d);bag()}
+$('#chips').innerHTML=['All','Laptops','Gaming Laptops','Phones','Headsets','Game Consoles'].map(c=>`<button data-cat="${c}" aria-pressed="${c=='All'}">${c}</button>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.cat){cat=d.cat;document.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed',x==b));grid()}
+ if(d.add){change(d.add,1);toast(items[d.add][0]+' added to cart');if($('#info').open)$('#info').close()}
+ if(d.view!==undefined){const p=items[d.view];$('#info').innerHTML=`<div class="head"><h2>${p[0]}</h2><button class="btn clear" data-close>Close</button></div><div class="art"><img src="${p[2]}" alt="${p[0]}"></div><p style="margin-top:14px">${p[4]}</p><ul>${p[5].map(x=>`<li>${x}</li>`).join('')}</ul><div class="buy">${money(p[3])}<button class="btn" data-add="${d.view}">Add to cart</button></div>`;$('#info').showModal()}
+ if(d.q){change(d.q,+d.d)}
+ if('close' in d)b.closest('dialog').close();
+ if(b.id=='openBag'){bag();$('#bag').showModal()}});
+document.addEventListener('submit',async e=>{
+ const form=e.target;
+ if(!(form instanceof HTMLFormElement)||form.id!=='checkoutForm')return;
+ e.preventDefault();
+ const button=form.querySelector('button[type="submit"]'),note=$('#note');
+ button.disabled=true;button.textContent='Connecting...';note.textContent='Opening secure Paystack checkout...';
+ try{
+  const response=await fetch('/api/payments/initialize',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('#checkoutEmail').value,items:Object.entries(cart).filter(([,quantity])=>quantity>0).map(([id,quantity])=>({id:Number(id),quantity}))})});
+  const result=await paymentJson(response);
+  if(!response.ok)throw new Error(result.error||'Could not start payment.');
+  if(typeof result.authorization_url!=='string'||!result.authorization_url.startsWith('https://'))throw new Error('Paystack returned an invalid checkout link.');
+  window.location.assign(result.authorization_url);
+ }catch(error){note.textContent=error.message;button.disabled=false;button.textContent='Pay with Mobile Money'}
+});
+async function verifyReturnedPayment(){
+ const reference=new URLSearchParams(location.search).get('reference');
+ if(!reference)return;
+ try{
+  const response=await fetch('/api/payments/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({reference})});
+  const result=await paymentJson(response);
+  if(!response.ok)throw new Error(result.error||'Payment could not be verified.');
+  Object.keys(cart).forEach(id=>delete cart[id]);bag();toast('Mobile Money payment verified. Thank you!');
+  history.replaceState(null,'',location.pathname+location.hash);
+ }catch(error){toast(error.message)}
+}
+$('#search').oninput=$('#sort').onchange=grid;
+$('#form').onsubmit=e=>{e.preventDefault();toast('Sign-up is not connected yet. Your email was not saved.')};
+grid();bag();verifyReturnedPayment();
+</script>
+</body>
+</html>
